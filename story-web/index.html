@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glitch'n'Games Story Web</title>
+<title>GLITCH'N'GAMES Story Web</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600&family=Caveat:wght@500&family=Michroma&display=swap" rel="stylesheet">
@@ -103,9 +103,9 @@ body{background:#a87a4c;color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",
 <div id="stage"><svg id="threads" viewBox="0 0 1149 883" aria-hidden="true"></svg></div>
 
 <div id="title" class="paper">
-<h1>Glitch'n'Games story web</h1>
-<p>21 players, 20 threads. Tap a card for its story, or drag cards around; the threads stay tied. Pull the yarn to grow the web, or tap the ball to replay.</p>
-<button type="button" class="lnk" id="aboutBtn">How the game works</button>
+<h1>GLITCH'N'GAMES 2026 story web</h1>
+<p>21 players, 21 threads. Tap a card for its story, or drag cards around; the threads stay tied. Pull the yarn to grow the web, or tap the ball to replay.</p>
+<button type="button" class="lnk" id="aboutBtn">How the game works</button> &nbsp;·&nbsp; <a class="lnk" href="https://suture.blue/">suture.blue</a>
 </div>
 
 <div id="tools" class="paper">
@@ -127,15 +127,17 @@ body{background:#a87a4c;color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",
 <div id="scrim" hidden></div>
 <div id="about" class="paper" role="dialog" aria-modal="true" aria-label="How the game works" hidden>
 <button type="button" class="x" data-close aria-label="Close">&times;</button>
+<h2>This game</h2>
+<p>Played October 3, 2026, at Night City in Chicago, the Saturday of GLITCH'N'GAMES 2026, right after the morning talks. Guided by Bee Nix and Nick Briz.</p>
 <h2>How it plays</h2>
 <p>Everyone gets a blank wild card at the start of the event. Each player draws a prompt card from Deck A. The facilitator draws from Deck B, whose cards match the prompts, to call who goes next. On your turn you say your name and word, tell a memory, practice or moment of confusion the word brings up, and name the card on the web your story connects to. The weaver ties a thread between them, the room responds briefly, and you draw the next turn card.</p>
 <p>Each card front pairs a shape with a line pattern in two colors, so cards can be told apart, described aloud and read by colorblind players.</p>
 <h2>Where it came from</h2>
-<p>The game grew out of an unplanned story circle at Glitch Art is Dead 2 in Minneapolis in 2016. It happened again at Glitch Art is Dead 3 in 2023, and Bee Nix turned it into a question-card game for the first Glitch'n'Games in 2024. For this round Bee and Nick Briz developed it into the web: Bee dealt, Nick wove. Bee opened with the wild card "binary," for Nick, who called his work binary art before he met other glitch artists online.</p>
+<p>The game grew out of an unplanned story circle at Glitch Art is Dead 2 in Minneapolis in 2016. It happened again at GlitchArtIsDead III in 2022, and Bee Nix turned it into a question-card game for the first Glitch'n'Games in 2024. For this round Bee and Nick Briz developed it into the web: Bee dealt, Nick wove. Bee opened with the wild card "binary," for Nick, who called his work binary art before he met other glitch artists online.</p>
 <h2>Left in the deck</h2>
 <p>There were fewer players than cards, so these ten were never drawn and their matches came out of the turn deck. Data-Bending's match slipped through once and got called, but no one held it.</p>
 <div class="left" id="left"></div>
-<p class="small" style="margin-top:14px">Stories are summarized from the session's audio recording. Connections for Ghost and Resolution follow the board photo where the recording is unclear.</p>
+<p class="small" style="margin-top:14px">Stories are summarized from the session's audio recording.</p>
 </div>
 
 <script>
@@ -152,11 +154,11 @@ const PLAYED=[
 {id:'transmission',word:'Transmission',who:'Early Gamma',t:7,to:'default',x:790,y:640,r:15,p:'l',pc:'g',s:'c',sc:'k',story:['Living at the Batcave, Colston pulled Early into video feedback. The first time Early saw feedback on a CRT it didn’t feel like ordinary data, more like a primordial transmission that is never the same twice.','They glitched the visuals and the music and, in Early’s words, the life itself, until it felt like they were sending and receiving at once. Connected to Default, because that’s how they run by default.']},
 {id:'adapter',word:'Adapter',who:'Kelsey',t:8,to:'binary',x:752,y:445,r:25,p:'l',pc:'k',s:'t',sc:'y',story:['Kelsey teaches video games, works in Unreal Engine, and learned glitch art and VJing from someone close to her in St. Louis. Now she drives glitch shaders with sound waves.','She gave the room a quick shader lesson: black is 0, white is 1. White plus white stays white, and white times black is black, so you can stack masks and moiré effects. Hence binary.']},
 {id:'obsolescence',word:'Obsolescence',who:'Colston Byrd',t:9,to:'circuit-bending',x:235,y:660,r:3,p:'w',pc:'k',s:'s',sc:'y',story:['Colston only played guitar but wanted the synth sounds from the music he loved, until he looked up what synths cost. A grainy YouTube video of a thrift-store Casio with a knob added, sounding nastier than a $2,000 Moog, showed him circuit bending.','He and Early became experts in obsolescence and upcycling: take broken gear, fix it as far as it goes, then break it again with control.']},
-{id:'ghost',word:'Ghost',who:'Molly',t:10,to:'circuit-bending',x:428,y:470,r:8,p:'a',pc:'y',s:'s',sc:'g',note:'Molly felt Ghost belonged in the middle of things; the board shows it tied to Circuit-Bending.',story:['As a trans person, Molly spent much of her life moving through the world like a ghost, not attached to the body carrying her.','The meaning she holds to now is the afterimage. Life is short and lucky, and she wants to shine brightly enough to leave one.']},
+{id:'ghost',word:'Ghost',who:'Molly',t:10,to:'circuit-bending',also:['binary'],x:438,y:480,r:8,p:'a',pc:'y',s:'s',sc:'g',story:['As a trans person, Molly spent much of her life moving through the world like a ghost, not attached to the body carrying her.','The meaning she holds to now is the afterimage. Life is short and lucky, and she wants to shine brightly enough to leave one.']},
 {id:'emulate',word:'Emulate',who:'Alan',t:11,to:'transmission',x:895,y:480,r:-14,p:'a',pc:'k',s:'t',sc:'y',story:['In high school Alan wanted to play Final Fantasy V, which never came out in the US. He found emulators, and at the same moment found fans translating games between languages.','For him emulation means translation: making an experience reachable for other people as a labor of love.']},
 {id:'lost-found',word:'Lost/Found',who:'Wolf',t:12,to:'input',x:487,y:85,r:0,p:'l',pc:'y',s:'c',sc:'g',story:['About twenty years ago, Wolf scanned ink drawings from a spiral notebook for a college class. The spiral propped up one side of the scanner lid, letting light wash across half of each image, differently every time.','Instead of fixing it, Wolf made it a style for a while: losing part of the image and finding something else in it.']},
 {id:'digital-analog',word:'Digital/Analog',who:'John',t:13,to:'adapter',x:646,y:258,r:-4,p:'w',pc:'y',s:'s',sc:'g',note:'John wanted to tie this to both binary and Adapter.',story:['John makes arcade games and is new to glitch art. Audio that sounded pure in headphones rattled once it was inside a plywood, metal and plastic cabinet, and the team fought it with rubber washers.','Then he flipped it: on a dinosaur game, let the roar rumble the cabinet; on a motorcycle game, let the engine shake. They started mounting speakers in hollow plastic on purpose.']},
-{id:'resolution',word:'Resolution',who:'Warren',t:14,to:'emulate',x:903,y:300,r:-10,p:'a',pc:'g',s:'s',sc:'k',note:'The recording is unclear here; this connection follows the board photo.',story:['Warren is making a project in the style of ’90s FMV games like Phantasmagoria. Having grown up with phone cameras and self-taught Premiere, he’s now digging through forums for old codecs like Cinepak to emulate an obsolete look.','Making footage look worse on purpose turns out to be its own strange craft, since everyone else is trying to make things look good.']},
+{id:'resolution',word:'Resolution',who:'Warren',t:14,to:'emulate',x:903,y:300,r:-10,p:'a',pc:'g',s:'s',sc:'k',story:['Warren is making a project in the style of ’90s FMV games like Phantasmagoria. Having grown up with phone cameras and self-taught Premiere, he’s now digging through forums for old codecs like Cinepak to emulate an obsolete look.','Making footage look worse on purpose turns out to be its own strange craft, since everyone else is trying to make things look good.']},
 {id:'screen',word:'Screen',who:'Kyle',t:15,to:'emulate',x:768,y:175,r:-5,p:'l',pc:'g',s:'t',sc:'k',note:'Kyle said Digital/Analog would have worked too.',story:['Kyle took Sonic 3 apart from the inside with debug mode, then found ZSNES around age ten (Final Fantasy V is his favorite too), then memory editing, Action Replay and GameShark.','In 2017 he met Venusai at a show in Detroit while hunting for a composite-to-HDMI adapter. Years later, filming with an old camcorder into OBS, he pointed it at his own screen. That screen-in-screen feedback loop was the final push into visual art.']},
 {id:'bootleg',word:'Bootleg',who:'Nick Briz',t:16,to:'emulate',x:1005,y:620,r:5,p:'l',pc:'y',s:'s',sc:'g',note:'Nick, the game’s weaver, also tied this to Input.',story:['Nick is openly pro-piracy, or at least pro the creativity in it. Pirating Premiere in middle school, he fell for keygens, especially one crew whose tiny apps flashed handles in 3D over chiptune music, a bit like a graffiti crew with a shared look.','In Chicago, jonCates took him and James to a demo party. Before each demo they zoomed in on its file size and the whole room appreciated how small it was. Different scenes value different things, he realized, and you can decide your own.']},
 {id:'artifact',word:'Artifact',who:'Andy',t:17,to:'transmission',x:790,y:800,r:4,p:'l',pc:'y',s:'t',sc:'g',story:['A friend moving abroad gave Andy a hacked Vectrex he could drive over serial. Drawing on a vector display means ordering lines to cut down beam travel, almost a traveling-salesman problem, and he hit the same problem with pen plotters.','Then at an arcade near his apartment he found a broken Asteroids Deluxe drawing its transit lines, the beam’s usually invisible travel showing as faint lines between asteroids. It gave him a sense of kinship with designers who solved his problem forty years earlier.']},
@@ -211,7 +213,7 @@ for(let i=0;i<26;i++){const a=r3()*180|0,ry=10+r3()*38;g+=`<ellipse cx="50" cy="
 document.getElementById('ball').innerHTML=`<svg viewBox="0 0 100 100"><defs><clipPath id="bc"><circle cx="50" cy="50" r="47"/></clipPath><radialGradient id="bs" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a0f2a" stop-opacity=".55"/></radialGradient></defs><circle cx="50" cy="50" r="47" fill="#d9467e"/><g clip-path="url(#bc)" class="wind">${g}</g><circle cx="50" cy="50" r="47" fill="url(#bs)"/></svg>`;}
 
 const byId=Object.fromEntries(PLAYED.map(c=>[c.id,c]));
-PLAYED.forEach(c=>{c.kids=PLAYED.filter(d=>d.to===c.id).map(d=>d.id)});
+PLAYED.forEach(c=>{c.ties=[c.to,...(c.also||[])].filter(Boolean)});PLAYED.forEach(c=>{c.kids=PLAYED.filter(d=>d.ties.includes(c.id)).map(d=>d.id)});
 const ORDER=[...PLAYED].sort((a,b)=>a.t-b.t);
 const W=1149,H=883,CW=112,CH=156.8,KEY='gng-story-web-positions';
 const $=id=>document.getElementById(id);
@@ -228,9 +230,9 @@ if(!pos)pos=JSON.parse(JSON.stringify(HOME));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(pos))}catch(e){}}
 
 /* threads and cards */
-const EDGES=PLAYED.filter(c=>c.to).map((c,i)=>({a:c.id,b:c.to,i}));
-svg.innerHTML='<defs>'+EDGES.map(e=>`<linearGradient id="g-${e.a}" gradientUnits="userSpaceOnUse">${HUES.concat(HUES[0]).map((_,j)=>`<stop offset="${j/5}" stop-color="${HUES[(j+e.i)%5]}"/>`).join('')}</linearGradient>`).join('')+'</defs>'+EDGES.map(e=>`<g class="th" data-a="${e.a}"><line class="sh"/><line class="tl" stroke="url(#g-${e.a})"/></g>`).join('');
-EDGES.forEach(e=>{e.g=svg.querySelector(`.th[data-a="${e.a}"]`);e.ls=e.g.querySelectorAll('line');e.gr=svg.querySelector('#g-'+e.a)});
+const EDGES=PLAYED.flatMap(c=>c.ties.map(b=>({a:c.id,b}))).map((e,i)=>({...e,i,k:e.a+'--'+e.b}));
+svg.innerHTML='<defs>'+EDGES.map(e=>`<linearGradient id="g-${e.k}" gradientUnits="userSpaceOnUse">${HUES.concat(HUES[0]).map((_,j)=>`<stop offset="${j/5}" stop-color="${HUES[(j+e.i)%5]}"/>`).join('')}</linearGradient>`).join('')+'</defs>'+EDGES.map(e=>`<g class="th" data-k="${e.k}"><line class="sh"/><line class="tl" stroke="url(#g-${e.k})"/></g>`).join('');
+EDGES.forEach(e=>{e.g=svg.querySelector(`.th[data-k="${e.k}"]`);e.ls=e.g.querySelectorAll('line');e.gr=svg.querySelector('#g-'+e.k)});
 function updEdge(e){
   const A=pos[e.a],B=pos[e.b],v={x1:A.x,y1:A.y,x2:B.x,y2:B.y};
   for(const el of [...e.ls,e.gr])for(const k in v)el.setAttribute(k,v[k].toFixed(1));
@@ -357,7 +359,7 @@ function open(id){
   const prev=ORDER[c.t-1],next=ORDER[c.t+1];
   ov.innerHTML=`<div class="sheet"><div class="big">${art(c)}</div><div class="info paper">
   <p class="tn">${c.tag||'Turn '+c.t+' of 20'}</p><h2 class="word">${c.word}</h2><p class="who">${c.who}</p>
-  <div class="links">${c.to?`<div>Tied to ${chip(c.to)}</div>`:''}${c.kids.length?`<div>Tied here by ${c.kids.map(chip).join('')}</div>`:''}</div>
+  <div class="links">${c.ties.length?`<div>Tied to ${c.ties.map(chip).join('')}</div>`:''}${c.kids.length?`<div>Tied here by ${c.kids.map(chip).join('')}</div>`:''}</div>
   <div class="story">${c.story.map(p=>`<p>${p}</p>`).join('')}${c.note?`<p class="nt">${c.note}</p>`:''}</div>
   <div class="nav"><button type="button" class="btn" data-id="${prev?prev.id:''}" ${prev?'':'disabled'}>← ${prev?prev.word:'Start'}</button><button type="button" class="btn" data-id="${next?next.id:''}" ${next?'':'disabled'}>${next?next.word:'End'} →</button></div></div></div>`;
   const wasHidden=ov.hidden;ov.hidden=false;ovx.hidden=false;ov.scrollTop=0;
