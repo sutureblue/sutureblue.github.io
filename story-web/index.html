@@ -23,7 +23,7 @@ body{background:#a87a4c;color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",
 #room{position:fixed;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);overflow:hidden}
 .tile{background-image:var(--cork);box-shadow:inset 1px 1px 0 #ffe4bf33,inset -1px -1px 0 #3b200b55;position:relative}
 .tile::after{content:"";position:absolute;inset:0;background:var(--tint)}
-#room::after{content:"";position:absolute;inset:0;background:var(--night);pointer-events:none}
+#room::after{content:"";position:absolute;inset:0;background:var(--night);pointer-events:none;transition:background .3s}
 #hit{position:fixed;inset:0;touch-action:none;cursor:grab}
 #hit.panning{cursor:grabbing}
 #stage{position:fixed;transform-origin:50% 50%;pointer-events:none}
@@ -31,7 +31,7 @@ body{background:#a87a4c;color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",
 .th .tl{stroke-width:2.6;stroke-linecap:round}
 .th .sh{stroke:#2a160870;stroke-width:2.6;transform:translate(2px,3px)}
 .th.gone,.card.gone{opacity:0!important;pointer-events:none!important}
-.card{position:absolute;width:9.75%;aspect-ratio:100/140;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;touch-action:none;transform:rotate(var(--r));border-radius:6%;filter:drop-shadow(2px 4px 3px #2a14054d);transition:transform .25s,opacity .3s,filter .25s;z-index:2}
+.card{position:absolute;width:9.75%;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;touch-action:none;transform:rotate(var(--r));border-radius:6%;filter:drop-shadow(2px 4px 3px #2a14054d);transition:transform .25s,opacity .3s,filter .25s;z-index:2}
 .card svg{display:block;width:100%;height:100%;pointer-events:none}
 .card:hover{transform:rotate(var(--r)) scale(1.05);z-index:4}
 .card:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -44,11 +44,31 @@ body{background:#a87a4c;color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",
 #title h1{font:400 17px/1.25 Michroma,sans-serif;margin:0 0 4px;letter-spacing:-.01em}
 #title p{margin:0;font-size:14px;color:var(--soft)}
 .lnk{font:700 14px/1 "Atkinson Hyperlegible",sans-serif;background:none;border:0;padding:8px 0;min-height:32px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#home{position:fixed;z-index:21;top:16px;left:calc(min(300px,100vw - 32px) + 30px);width:44px;height:44px;border-radius:6px;background:#fff;border:2px solid #0a7c8c;color:#0a7c8c;display:flex;align-items:center;justify-content:center;box-shadow:2px 4px 10px #2a140540;transition:background .18s,color .18s}
+#home:hover{background:#0a7c8c;color:#fff}
+#home svg{width:22px;height:22px}
+#home:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#gal{position:fixed;z-index:30;left:50%;top:50%;width:min(920px,calc(100vw - 32px));max-height:calc(100% - 32px);overflow:auto;padding:26px 26px 22px;transform:translate(-50%,-50%) rotate(-.3deg)}
+#gal[hidden]{display:none}
+#gal h2{font:400 18px/1.2 Michroma,sans-serif;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ph{padding:0;border:0;background:#2a2520;cursor:pointer;aspect-ratio:4/3;overflow:hidden;border-radius:3px;box-shadow:1px 3px 8px #0003;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.ph:hover img{transform:scale(1.04)}
+.ph:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.miss{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#d8cfc4;font-size:13px;text-align:center;padding:8px;background:repeating-linear-gradient(45deg,#ffffff10 0 6px,transparent 6px 12px)}
+.lb{display:grid;gap:12px}
+.lb[hidden],.grid[hidden]{display:none}
+.lbimg{position:relative;background:#1a1612;border-radius:3px;min-height:240px;display:flex;align-items:center;justify-content:center}
+.lbimg img{max-width:100%;max-height:calc(100vh - 230px);display:block}
+.lbbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cap{margin:0;color:var(--soft);font-size:14px;flex:1 1 200px}
 #tools{position:fixed;right:16px;top:16px;z-index:20;display:flex;align-items:center;gap:4px;padding:6px;transform:rotate(.8deg)}
 #tools button{font:700 15px/1 "Atkinson Hyperlegible",sans-serif;min-width:44px;height:44px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
 #tools button:hover{background:var(--line)}
 #tools button:disabled{opacity:.3;cursor:default}
 #tools .z{font-size:22px;font-weight:400}
+#mode svg{width:20px;height:20px;display:block;margin:auto}
 #zl{min-width:3.4em;text-align:center;font-variant-numeric:tabular-nums;font-size:14px;color:var(--soft)}
 #tools .sep{width:1px;height:26px;background:var(--line);margin:0 4px}
 #yarn{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;overflow:visible}
@@ -68,7 +88,8 @@ body{background:#a87a4c;color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",
 .sheet{display:grid;grid-template-columns:minmax(0,300px) minmax(0,460px);gap:32px;align-items:center;width:min(820px,100%)}
 .big{filter:drop-shadow(6px 14px 16px #0008)}
 .big svg{width:100%;height:auto;display:block}
-.info{padding:24px 24px 20px;max-height:calc(100vh - 96px);overflow:auto}
+.info{padding:24px 24px 20px;max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.story{white-space:normal}
 .tn{margin:0;font-size:14px;color:var(--soft)}
 .word{font:400 26px/1.15 Michroma,sans-serif;margin:4px 0 6px;overflow-wrap:anywhere}
 .who{margin:0;font-weight:700;font-size:18px}
@@ -93,7 +114,7 @@ body{background:#a87a4c;color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",
 .left svg{width:64px;height:auto;display:block;border-radius:5px;box-shadow:0 2px 5px #0002;margin-bottom:4px}
 .small{font-size:13px;color:var(--soft)}
 @media(max-width:760px){.sheet{grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center}.big{width:min(170px,42vw)}.info{max-height:none}#ov{place-items:start center}}
-@media(max-width:700px){#tools{right:8px;top:8px;transform:none}#title{transform:none;top:68px;left:8px;width:calc(100vw - 16px)}}
+@media(max-width:700px){#home{top:8px;left:8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#tools{right:8px;top:8px;transform:none}#title{transform:none;top:68px;left:8px;width:calc(100vw - 16px)}}
 @media(prefers-reduced-motion:reduce){.card,#ball,#ball svg{transition:none}.card.pop{animation:none}}
 </style>
 </head>
@@ -105,10 +126,13 @@ body{background:#a87a4c;color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",
 <div id="title" class="paper">
 <h1>GLITCH'N'GAMES 2026 story web</h1>
 <p>21 players, 21 threads. Tap a card for its story, or drag cards around; the threads stay tied. Pull the yarn to grow the web, or tap the ball to replay.</p>
-<button type="button" class="lnk" id="aboutBtn">How the game works</button> &nbsp;·&nbsp; <a class="lnk" href="https://suture.blue/">suture.blue</a>
+<button type="button" class="lnk" id="aboutBtn">How the game works</button> &nbsp;·&nbsp; <button type="button" class="lnk" id="galBtn">Photo gallery</button>
 </div>
 
+<a id="home" href="https://suture.blue/" aria-label="Home: suture.blue" title="suture.blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h5v-5h4v5h5v-9"/></svg></a>
 <div id="tools" class="paper">
+<button type="button" class="z" id="mode" aria-label="Switch to dark mode"></button>
+<span class="sep"></span>
 <button type="button" class="z" id="zo" aria-label="Zoom out">&minus;</button>
 <span id="zl" aria-live="polite">100%</span>
 <button type="button" class="z" id="zi" aria-label="Zoom in">+</button>
@@ -125,6 +149,15 @@ body{background:#a87a4c;color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",
 <button type="button" id="ovx" class="paper" hidden>Close <span>&times;</span></button>
 
 <div id="scrim" hidden></div>
+<div id="gal" class="paper" role="dialog" aria-modal="true" aria-label="Photo gallery" hidden>
+<button type="button" class="x" data-close aria-label="Close">&times;</button>
+<h2>Photo gallery</h2>
+<div class="grid" id="grid"></div>
+<div class="lb" id="lb" hidden>
+<div class="lbimg" id="lbimg"></div>
+<div class="lbbar"><button type="button" class="btn" id="lbPrev">&larr; Previous</button><p class="cap" id="cap"></p><button type="button" class="btn" id="lbAll">All photos</button><button type="button" class="btn" id="lbNext">Next &rarr;</button></div>
+</div>
+</div>
 <div id="about" class="paper" role="dialog" aria-modal="true" aria-label="How the game works" hidden>
 <button type="button" class="x" data-close aria-label="Close">&times;</button>
 <h2>This game</h2>
@@ -144,28 +177,119 @@ body{background:#a87a4c;color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",
 {
 const K={k:'#161616',g:'#149a4a',y:'#f4bf1a'};
 const PLAYED=[
-{id:'binary',word:'binary',who:'Bee Nix',t:0,to:null,x:583,y:580,r:3,wild:1,tag:'Opening card, a wild card',story:['Bee started the game by playing her own wild card, written before play began: "binary."','It is a nod to Nick Briz, the game’s weaver. At the first Glitch’n’Games, Nick told the room that when he started making glitch art he called it "binary art," until he came across another artist online making similar work and found out what it was called.']},
-{id:'patch',word:'Patch',who:'Nick Liberatore',t:1,to:'binary',x:393,y:660,r:-24,p:'w',pc:'k',s:'t',sc:'y',story:['The recording picks up partway through. Nick described seeing an artist rework PlayStation-era Metal Gear Solid, bringing their own glitches into familiar technology to make something new. It blew his mind and pulled him further into glitch art, toward an analog lab where you can patch everything together and route your own signals.','Someone in the room guessed the artist was Dave Musgrave. Nick was also the first card drawn at the previous discussion game.']},
-{id:'default',word:'Default',who:'David',t:2,to:'binary',x:595,y:745,r:24,p:'a',pc:'y',s:'c',sc:'g',story:['In undergrad, David watched computer science students grind through learning binary and was glad it wasn’t him. He did an individualized major instead, skipped the standard path, and still learned to program well.','His take: the opposite of default is custom. Someone answered that custom is his default.']},
-{id:'circuit-bending',word:'Circuit-Bending',who:'James Connolly',t:3,to:'patch',x:303,y:500,r:-12,p:'l',pc:'k',s:'c',sc:'y',story:['James circuit-bends televisions; his wobbulator, controllable from a phone, was on show the night before. His first show was at Enemy, the Chicago space that became Tri-Triangle, which Nick’s story had mentioned.','At a talk there organized by Jake Elliott of Kentucky Route Zero, Tamas Kemenczy taught him to hack a VGA cable. That opened up experimental glitch hardware for him and eventually led to bending TVs.']},
-{id:'pixel',word:'Pixel',who:'Eric Eldridge',t:4,to:'circuit-bending',x:170,y:335,r:-32,p:'w',pc:'g',s:'t',sc:'k',story:['Eric found a flash drive in the lost and found that turned out to belong to his student-worker boss. By then it was midterms, so he kept it, tucked the boss’s files into a folder called Hermit Crab, and used it for years.','Setting up a new PC later, he set a black-and-white Sheikah eye PNG from the drive as his wallpaper without copying it over. The black disappeared into gray gradients and lines, and he suddenly saw how differently images are encoded than he’d assumed. He connected it to James’s VGA hacking, which he figured was all about manipulating pixels.']},
-{id:'input',word:'Input',who:'Jonathan Kinkley',t:5,to:'pixel',x:413,y:255,r:-5,p:'a',pc:'y',s:'t',sc:'g',story:['Jonathan, of Chicago Gamespace, was director of the Video Game Art Gallery when he attended a jonCates symposium at SAIC on women in new media. It opened up histories from the ’70s and ’80s at UIC’s Electronic Visualization Lab and SAIC.','With a Terra Foundation Art Design Chicago grant, he asked jonCates to be lead curator of Chicago New Media, 1973–1992, which Jonathan assistant curated. It ran at Gallery 400 in 2018, became its best-attended exhibition, and included several people in the room.']},
-{id:'loop',word:'Loop',who:'Dustin',t:6,to:'patch',x:568,y:415,r:-8,p:'w',pc:'y',s:'t',sc:'g',story:['Dustin loves roguelikes: the same game played again and again with different outcomes. Like George Costanza thinking of the perfect comeback after walking away, a loop gives you another run to do it differently.','He tied it to Patch, since each new playthrough patches a hole in the last one.']},
-{id:'transmission',word:'Transmission',who:'Early Gamma',t:7,to:'default',x:790,y:640,r:15,p:'l',pc:'g',s:'c',sc:'k',story:['Living at the Batcave, Colston pulled Early into video feedback. The first time Early saw feedback on a CRT it didn’t feel like ordinary data, more like a primordial transmission that is never the same twice.','They glitched the visuals and the music and, in Early’s words, the life itself, until it felt like they were sending and receiving at once. Connected to Default, because that’s how they run by default.']},
-{id:'adapter',word:'Adapter',who:'Kelsey',t:8,to:'binary',x:752,y:445,r:25,p:'l',pc:'k',s:'t',sc:'y',story:['Kelsey teaches video games, works in Unreal Engine, and learned glitch art and VJing from someone close to her in St. Louis. Now she drives glitch shaders with sound waves.','She gave the room a quick shader lesson: black is 0, white is 1. White plus white stays white, and white times black is black, so you can stack masks and moiré effects. Hence binary.']},
-{id:'obsolescence',word:'Obsolescence',who:'Colston Byrd',t:9,to:'circuit-bending',x:235,y:660,r:3,p:'w',pc:'k',s:'s',sc:'y',story:['Colston only played guitar but wanted the synth sounds from the music he loved, until he looked up what synths cost. A grainy YouTube video of a thrift-store Casio with a knob added, sounding nastier than a $2,000 Moog, showed him circuit bending.','He and Early became experts in obsolescence and upcycling: take broken gear, fix it as far as it goes, then break it again with control.']},
-{id:'ghost',word:'Ghost',who:'Molly',t:10,to:'circuit-bending',also:['binary'],x:438,y:480,r:8,p:'a',pc:'y',s:'s',sc:'g',story:['As a trans person, Molly spent much of her life moving through the world like a ghost, not attached to the body carrying her.','The meaning she holds to now is the afterimage. Life is short and lucky, and she wants to shine brightly enough to leave one.']},
-{id:'emulate',word:'Emulate',who:'Alan',t:11,to:'transmission',x:895,y:480,r:-14,p:'a',pc:'k',s:'t',sc:'y',story:['In high school Alan wanted to play Final Fantasy V, which never came out in the US. He found emulators, and at the same moment found fans translating games between languages.','For him emulation means translation: making an experience reachable for other people as a labor of love.']},
-{id:'lost-found',word:'Lost/Found',who:'Wolf',t:12,to:'input',x:487,y:85,r:0,p:'l',pc:'y',s:'c',sc:'g',story:['About twenty years ago, Wolf scanned ink drawings from a spiral notebook for a college class. The spiral propped up one side of the scanner lid, letting light wash across half of each image, differently every time.','Instead of fixing it, Wolf made it a style for a while: losing part of the image and finding something else in it.']},
-{id:'digital-analog',word:'Digital/Analog',who:'John',t:13,to:'adapter',x:646,y:258,r:-4,p:'w',pc:'y',s:'s',sc:'g',note:'John wanted to tie this to both binary and Adapter.',story:['John makes arcade games and is new to glitch art. Audio that sounded pure in headphones rattled once it was inside a plywood, metal and plastic cabinet, and the team fought it with rubber washers.','Then he flipped it: on a dinosaur game, let the roar rumble the cabinet; on a motorcycle game, let the engine shake. They started mounting speakers in hollow plastic on purpose.']},
-{id:'resolution',word:'Resolution',who:'Warren',t:14,to:'emulate',x:903,y:300,r:-10,p:'a',pc:'g',s:'s',sc:'k',story:['Warren is making a project in the style of ’90s FMV games like Phantasmagoria. Having grown up with phone cameras and self-taught Premiere, he’s now digging through forums for old codecs like Cinepak to emulate an obsolete look.','Making footage look worse on purpose turns out to be its own strange craft, since everyone else is trying to make things look good.']},
-{id:'screen',word:'Screen',who:'Kyle',t:15,to:'emulate',x:768,y:175,r:-5,p:'l',pc:'g',s:'t',sc:'k',note:'Kyle said Digital/Analog would have worked too.',story:['Kyle took Sonic 3 apart from the inside with debug mode, then found ZSNES around age ten (Final Fantasy V is his favorite too), then memory editing, Action Replay and GameShark.','In 2017 he met Venusai at a show in Detroit while hunting for a composite-to-HDMI adapter. Years later, filming with an old camcorder into OBS, he pointed it at his own screen. That screen-in-screen feedback loop was the final push into visual art.']},
-{id:'bootleg',word:'Bootleg',who:'Nick Briz',t:16,to:'emulate',x:1005,y:620,r:5,p:'l',pc:'y',s:'s',sc:'g',note:'Nick, the game’s weaver, also tied this to Input.',story:['Nick is openly pro-piracy, or at least pro the creativity in it. Pirating Premiere in middle school, he fell for keygens, especially one crew whose tiny apps flashed handles in 3D over chiptune music, a bit like a graffiti crew with a shared look.','In Chicago, jonCates took him and James to a demo party. Before each demo they zoomed in on its file size and the whole room appreciated how small it was. Different scenes value different things, he realized, and you can decide your own.']},
-{id:'artifact',word:'Artifact',who:'Andy',t:17,to:'transmission',x:790,y:800,r:4,p:'l',pc:'y',s:'t',sc:'g',story:['A friend moving abroad gave Andy a hacked Vectrex he could drive over serial. Drawing on a vector display means ordering lines to cut down beam travel, almost a traveling-salesman problem, and he hit the same problem with pen plotters.','Then at an arcade near his apartment he found a broken Asteroids Deluxe drawing its transit lines, the beam’s usually invisible travel showing as faint lines between asteroids. It gave him a sense of kinship with designers who solved his problem forty years earlier.']},
-{id:'plugin',word:'Plugin',who:'Zoey (Glitchwolf)',t:18,to:'pixel',x:115,y:505,r:4,p:'w',pc:'y',s:'c',sc:'g',story:['Zoey’s way in was data bending in 2014, through Notepad glitching tutorials on Tumblr. In 2020, unhappy as a software engineer, she wrote a plugin for Audacity’s Python API to chain bending effects automatically, with a browser window stacked over the waveform for instant feedback.','It barely worked, but it carried her into more software and then into hardware and circuit bending. She bounced off Eric’s PNG story.']},
-{id:'latency',word:'Latency',who:'Anita',t:19,to:'transmission',x:925,y:790,r:9,p:'w',pc:'k',s:'c',sc:'y',story:['Anita thinks of latency as the gap between a signal and its copy, and of the fertile space in those gaps, including the distance between us and our predecessors. Something usually treated as a problem can be an asset.','Personally, her thoughts come fast and her speech runs a little behind, so it’s something she thinks about a lot.']},
-{id:'artificial',word:'Artificial',who:'Mike',t:20,to:'bootleg',x:1050,y:668,r:-10,p:'w',pc:'g',s:'c',sc:'k',story:['His first thought was artificial flavoring: the off-brand cinnamon Pop-Tarts his mom bought before school. Then he glitched the word down to "art."','He came from cartoons and felt like a fake in Indiana University’s fine arts program. In a telecom class he got permission to teach himself Flash instead, which led to animation, games and web work, along with plenty of bootleg software in that era. His conclusion: we’re all artists, and you own what you make.']}
+{id:'binary',word:'binary',who:'Bee Nix',t:0,to:null,x:583,y:580,r:3,wild:1,tag:'Opening card, a wild card'},
+{id:'patch',word:'Patch',who:'Nick Liberatore',t:1,to:'binary',x:393,y:660,r:-24,p:'w',pc:'k',s:'t',sc:'y'},
+{id:'default',word:'Default',who:'David',t:2,to:'binary',x:595,y:745,r:24,p:'a',pc:'y',s:'c',sc:'g'},
+{id:'circuit-bending',word:'Circuit-Bending',who:'James Connolly',t:3,to:'patch',x:303,y:500,r:-12,p:'l',pc:'k',s:'c',sc:'y'},
+{id:'pixel',word:'Pixel',who:'Eric Eldridge',t:4,to:'circuit-bending',x:170,y:335,r:-32,p:'w',pc:'g',s:'t',sc:'k'},
+{id:'input',word:'Input',who:'Jonathan Kinkley',t:5,to:'pixel',x:413,y:255,r:-5,p:'a',pc:'y',s:'t',sc:'g'},
+{id:'loop',word:'Loop',who:'Dustin',t:6,to:'patch',x:568,y:415,r:-8,p:'w',pc:'y',s:'t',sc:'g'},
+{id:'transmission',word:'Transmission',who:'Early Gamma',t:7,to:'default',x:790,y:640,r:15,p:'l',pc:'g',s:'c',sc:'k'},
+{id:'adapter',word:'Adapter',who:'Kelsey',t:8,to:'binary',x:752,y:445,r:25,p:'l',pc:'k',s:'t',sc:'y'},
+{id:'obsolescence',word:'Obsolescence',who:'Colston Byrd',t:9,to:'circuit-bending',x:235,y:660,r:3,p:'w',pc:'k',s:'s',sc:'y'},
+{id:'ghost',word:'Ghost',who:'Molly',t:10,to:'circuit-bending',also:['binary'],x:438,y:480,r:8,p:'a',pc:'y',s:'s',sc:'g'},
+{id:'emulate',word:'Emulate',who:'Alan',t:11,to:'transmission',x:895,y:480,r:-14,p:'a',pc:'k',s:'t',sc:'y'},
+{id:'lost-found',word:'Lost/Found',who:'Wolf',t:12,to:'input',x:487,y:85,r:0,p:'l',pc:'y',s:'c',sc:'g'},
+{id:'digital-analog',word:'Digital/Analog',who:'John',t:13,to:'adapter',x:646,y:258,r:-4,p:'w',pc:'y',s:'s',sc:'g',note:'John wanted to tie this to both binary and Adapter.'},
+{id:'resolution',word:'Resolution',who:'Warren',t:14,to:'emulate',x:903,y:300,r:-10,p:'a',pc:'g',s:'s',sc:'k'},
+{id:'screen',word:'Screen',who:'Kyle',t:15,to:'emulate',x:768,y:175,r:-5,p:'l',pc:'g',s:'t',sc:'k',note:'Kyle said Digital/Analog would have worked too.'},
+{id:'bootleg',word:'Bootleg',who:'Nick Briz',t:16,to:'emulate',x:1005,y:620,r:5,p:'l',pc:'y',s:'s',sc:'g',note:'Nick, the game’s weaver, also tied this to Input.'},
+{id:'artifact',word:'Artifact',who:'Andy',t:17,to:'transmission',x:790,y:800,r:4,p:'l',pc:'y',s:'t',sc:'g'},
+{id:'plugin',word:'Plugin',who:'Zoey (Glitchwolf)',t:18,to:'pixel',x:115,y:505,r:4,p:'w',pc:'y',s:'c',sc:'g'},
+{id:'latency',word:'Latency',who:'Anita',t:19,to:'transmission',x:925,y:790,r:9,p:'w',pc:'k',s:'c',sc:'y'},
+{id:'artificial',word:'Artificial',who:'Mike',t:20,to:'bootleg',x:1088,y:758,r:-8,p:'w',pc:'g',s:'c',sc:'k'}
 ];
+/* ================= STORIES =================
+   Each story sits between the backticks after its card's name.
+   Paste the words as they were told. Leave a blank line between paragraphs.
+   Don't type a backtick (`) or ${ inside a story; everything else is fine.
+   The pop-up scrolls on its own when a story runs long. */
+const STORIES={
+'binary': `Bee started the game by playing her own wild card, written before play began: "binary."
+
+It is a nod to Nick Briz, the game’s weaver. At the first Glitch’n’Games, Nick told the room that when he started making glitch art he called it "binary art," until he came across another artist online making similar work and found out what it was called.`,
+
+'patch': `The recording picks up partway through. Nick described seeing an artist rework PlayStation-era Metal Gear Solid, bringing their own glitches into familiar technology to make something new. It blew his mind and pulled him further into glitch art, toward an analog lab where you can patch everything together and route your own signals.
+
+Someone in the room guessed the artist was Dave Musgrave. Nick was also the first card drawn at the previous discussion game.`,
+
+'default': `In undergrad, David watched computer science students grind through learning binary and was glad it wasn’t him. He did an individualized major instead, skipped the standard path, and still learned to program well.
+
+His take: the opposite of default is custom. Someone answered that custom is his default.`,
+
+'circuit-bending': `James circuit-bends televisions; his wobbulator, controllable from a phone, was on show the night before. His first show was at Enemy, the Chicago space that became Tri-Triangle, which Nick’s story had mentioned.
+
+At a talk there organized by Jake Elliott of Kentucky Route Zero, Tamas Kemenczy taught him to hack a VGA cable. That opened up experimental glitch hardware for him and eventually led to bending TVs.`,
+
+'pixel': `Eric found a flash drive in the lost and found that turned out to belong to his student-worker boss. By then it was midterms, so he kept it, tucked the boss’s files into a folder called Hermit Crab, and used it for years.
+
+Setting up a new PC later, he set a black-and-white Sheikah eye PNG from the drive as his wallpaper without copying it over. The black disappeared into gray gradients and lines, and he suddenly saw how differently images are encoded than he’d assumed. He connected it to James’s VGA hacking, which he figured was all about manipulating pixels.`,
+
+'input': `Jonathan, of Chicago Gamespace, was director of the Video Game Art Gallery when he attended a jonCates symposium at SAIC on women in new media. It opened up histories from the ’70s and ’80s at UIC’s Electronic Visualization Lab and SAIC.
+
+With a Terra Foundation Art Design Chicago grant, he asked jonCates to be lead curator of Chicago New Media, 1973–1992, which Jonathan assistant curated. It ran at Gallery 400 in 2018, became its best-attended exhibition, and included several people in the room.`,
+
+'loop': `Dustin loves roguelikes: the same game played again and again with different outcomes. Like George Costanza thinking of the perfect comeback after walking away, a loop gives you another run to do it differently.
+
+He tied it to Patch, since each new playthrough patches a hole in the last one.`,
+
+'transmission': `Living at the Batcave, Colston pulled Early into video feedback. The first time Early saw feedback on a CRT it didn’t feel like ordinary data, more like a primordial transmission that is never the same twice.
+
+They glitched the visuals and the music and, in Early’s words, the life itself, until it felt like they were sending and receiving at once. Connected to Default, because that’s how they run by default.`,
+
+'adapter': `Kelsey teaches video games, works in Unreal Engine, and learned glitch art and VJing from someone close to her in St. Louis. Now she drives glitch shaders with sound waves.
+
+She gave the room a quick shader lesson: black is 0, white is 1. White plus white stays white, and white times black is black, so you can stack masks and moiré effects. Hence binary.`,
+
+'obsolescence': `Colston only played guitar but wanted the synth sounds from the music he loved, until he looked up what synths cost. A grainy YouTube video of a thrift-store Casio with a knob added, sounding nastier than a $2,000 Moog, showed him circuit bending.
+
+He and Early became experts in obsolescence and upcycling: take broken gear, fix it as far as it goes, then break it again with control.`,
+
+'ghost': `As a trans person, Molly spent much of her life moving through the world like a ghost, not attached to the body carrying her.
+
+The meaning she holds to now is the afterimage. Life is short and lucky, and she wants to shine brightly enough to leave one.`,
+
+'emulate': `In high school Alan wanted to play Final Fantasy V, which never came out in the US. He found emulators, and at the same moment found fans translating games between languages.
+
+For him emulation means translation: making an experience reachable for other people as a labor of love.`,
+
+'lost-found': `About twenty years ago, Wolf scanned ink drawings from a spiral notebook for a college class. The spiral propped up one side of the scanner lid, letting light wash across half of each image, differently every time.
+
+Instead of fixing it, Wolf made it a style for a while: losing part of the image and finding something else in it.`,
+
+'digital-analog': `John makes arcade games and is new to glitch art. Audio that sounded pure in headphones rattled once it was inside a plywood, metal and plastic cabinet, and the team fought it with rubber washers.
+
+Then he flipped it: on a dinosaur game, let the roar rumble the cabinet; on a motorcycle game, let the engine shake. They started mounting speakers in hollow plastic on purpose.`,
+
+'resolution': `Warren is making a project in the style of ’90s FMV games like Phantasmagoria. Having grown up with phone cameras and self-taught Premiere, he’s now digging through forums for old codecs like Cinepak to emulate an obsolete look.
+
+Making footage look worse on purpose turns out to be its own strange craft, since everyone else is trying to make things look good.`,
+
+'screen': `Kyle took Sonic 3 apart from the inside with debug mode, then found ZSNES around age ten (Final Fantasy V is his favorite too), then memory editing, Action Replay and GameShark.
+
+In 2017 he met Venusai at a show in Detroit while hunting for a composite-to-HDMI adapter. Years later, filming with an old camcorder into OBS, he pointed it at his own screen. That screen-in-screen feedback loop was the final push into visual art.`,
+
+'bootleg': `Nick is openly pro-piracy, or at least pro the creativity in it. Pirating Premiere in middle school, he fell for keygens, especially one crew whose tiny apps flashed handles in 3D over chiptune music, a bit like a graffiti crew with a shared look.
+
+In Chicago, jonCates took him and James to a demo party. Before each demo they zoomed in on its file size and the whole room appreciated how small it was. Different scenes value different things, he realized, and you can decide your own.`,
+
+'artifact': `A friend moving abroad gave Andy a hacked Vectrex he could drive over serial. Drawing on a vector display means ordering lines to cut down beam travel, almost a traveling-salesman problem, and he hit the same problem with pen plotters.
+
+Then at an arcade near his apartment he found a broken Asteroids Deluxe drawing its transit lines, the beam’s usually invisible travel showing as faint lines between asteroids. It gave him a sense of kinship with designers who solved his problem forty years earlier.`,
+
+'plugin': `Zoey’s way in was data bending in 2014, through Notepad glitching tutorials on Tumblr. In 2020, unhappy as a software engineer, she wrote a plugin for Audacity’s Python API to chain bending effects automatically, with a browser window stacked over the waveform for instant feedback.
+
+It barely worked, but it carried her into more software and then into hardware and circuit bending. She bounced off Eric’s PNG story.`,
+
+'latency': `Anita thinks of latency as the gap between a signal and its copy, and of the fertile space in those gaps, including the distance between us and our predecessors. Something usually treated as a problem can be an asset.
+
+Personally, her thoughts come fast and her speech runs a little behind, so it’s something she thinks about a lot.`,
+
+'artificial': `His first thought was artificial flavoring: the off-brand cinnamon Pop-Tarts his mom bought before school. Then he glitched the word down to "art."
+
+He came from cartoons and felt like a fake in Indiana University’s fine arts program. In a telecom class he got permission to teach himself Flash instead, which led to animation, games and web work, along with plenty of bootleg software in that era. His conclusion: we’re all artists, and you own what you make.`,
+
+};
 const LEFT=[['Interruption','a','k','s','y'],['Footage','l','k','s','y'],['Upgrade','a','g','c','k'],['Sampling','w','g','s','k'],['Dimension','l','g','s','k'],['Data-Bending','a','g','t','k'],['Static','a','k','c','y'],['Hard Drive','','','s','k'],['Copy Paste','','','t','k'],['Error Message','','','c','k']].map(a=>({word:a[0],p:a[1],pc:a[2],s:a[3],sc:a[4]}));
 
 /* cork texture, drawn once */
@@ -182,29 +306,29 @@ function pat(p,col){
   if(p==='a'){for(let r=8;r<150;r+=10)for(const o of [0,3.2]){const R=r+o;d+=`M${50-R} 120A${R} ${R} 0 0 1 ${50+R} 120`}}
   return d?`<path d="${d}" fill="none" stroke="${K[col]}" stroke-width="1.3"/>`:'';
 }
-function shape(s,col){
-  if(s==='c')return `<circle cx="50" cy="56" r="17" fill="${K[col]}"/>`;
-  if(s==='s')return `<rect x="34" y="40" width="32" height="32" fill="${K[col]}"/>`;
-  return `<path d="M50 37L70 72H30Z" fill="${K[col]}"/>`;
+function shape(s,col,cy=56){
+  if(s==='c')return `<circle cx="50" cy="${cy}" r="17" fill="${K[col]}"/>`;
+  if(s==='s')return `<rect x="34" y="${cy-16}" width="32" height="32" fill="${K[col]}"/>`;
+  return `<path d="M50 ${cy-19}L70 ${cy+16}H30Z" fill="${K[col]}"/>`;
 }
 let specks='';{let s2=91;const r2=()=>(s2=s2*16807%2147483647)/2147483647;for(let i=0;i<150;i++){const x=4+r2()*92,y=4+r2()*132;specks+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(.4+r2()*.9).toFixed(2)}" height="${(.3+r2()*.6).toFixed(2)}" transform="rotate(${r2()*180|0} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${r2()<.25?'#2f5aa8':'#1a1a1a'}"/>`}}
 let uid=0;
-function wild(word){
-  const id='w'+(uid++),shapes=`<circle cx="33" cy="68" r="21"/><path d="M27 48H80V98H27Z"/><path d="M62 29L91 88H34Z"/>`;
-  return `<rect width="100" height="140" rx="6" fill="#fff"/>${specks}<rect x="3" y="3" width="94" height="134" fill="none" stroke="#111" stroke-width="2.6"/>
+function wild(word,h=140){
+  const id='w'+(uid++),shapes=`<circle cx="33" cy="68" r="21"/><path d="M27 48H80V98H27Z"/><path d="M62 29L91 88H34Z"/>`,sm=h<140;
+  return `<rect width="100" height="${h}" rx="6" fill="#fff"/><svg width="100" height="${h}">${specks}</svg><rect x="3" y="3" width="94" height="${h-6}" fill="none" stroke="#111" stroke-width="2.6"/>${sm?'<g transform="translate(50 40) scale(.66) translate(-60 -63)">':'<g>'}
   <clipPath id="${id}a"><path d="M0 0H100L0 140Z"/></clipPath><clipPath id="${id}b"><path d="M100 0V140H0Z"/></clipPath>
-  <g fill="none" stroke="#111" stroke-width="2.6"><g clip-path="url(#${id}a)">${shapes}</g><g clip-path="url(#${id}b)" transform="translate(2.4 -1.2)">${shapes}</g><g clip-path="url(#${id}b)" stroke-width="1" transform="translate(-.6 .4)">${shapes}</g></g>
-  ${word?`<rect x="10" y="111" width="80" height="22" rx="2" fill="#fff"/><text x="50" y="128" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#4f5584" transform="rotate(-3 50 124)">${word}</text>`:''}`;
+  <g fill="none" stroke="#111" stroke-width="2.6"><g clip-path="url(#${id}a)">${shapes}</g><g clip-path="url(#${id}b)" transform="translate(2.4 -1.2)">${shapes}</g><g clip-path="url(#${id}b)" stroke-width="1" transform="translate(-.6 .4)">${shapes}</g></g></g>
+  ${word?`<rect x="10" y="${h-29}" width="80" height="22" rx="2" fill="#fff"/><text x="50" y="${h-12}" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#4f5584" transform="rotate(-3 50 ${h-16})">${word}</text>`:''}`;
 }
-function art(c){
-  let o='<svg viewBox="0 0 100 140" aria-hidden="true">';
-  if(c.wild)o+=wild(c.word);
+function art(c,h=140){
+  let o=`<svg viewBox="0 0 100 ${h}" aria-hidden="true">`;
+  if(c.wild)o+=wild(c.word,h);
   else{
-    o+=`<rect width="100" height="140" rx="6" fill="#fff"/><svg width="100" height="116" viewBox="0 0 100 116">${pat(c.p,c.pc)}</svg>${shape(c.s,c.sc)}`;
+    o+=`<rect width="100" height="${h}" rx="6" fill="#fff"/><svg width="100" height="${h-24}" viewBox="0 0 100 ${h-24}">${pat(c.p,c.pc)}</svg>${shape(c.s,c.sc,(h-24)/2)}`;
     const w=c.word.toUpperCase(),fit=w.length>10?` textLength="84" lengthAdjust="spacingAndGlyphs"`:'';
-    o+=`<rect y="116" width="100" height="24" fill="#fff"/><text x="50" y="133" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="600" font-size="12.5" fill="#161616"${fit}>${w}</text>`;
+    o+=`<rect y="${h-24}" width="100" height="24" fill="#fff"/><text x="50" y="${h-7}" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="600" font-size="12.5" fill="#161616"${fit}>${w}</text>`;
   }
-  return o+'<rect x=".5" y=".5" width="99" height="139" rx="5.5" fill="none" stroke="#0002"/></svg>';
+  return o+`<rect x=".5" y=".5" width="99" height="${h-1}" rx="5.5" fill="none" stroke="#0002"/></svg>`;
 }
 
 /* yarn ball */
@@ -215,7 +339,7 @@ document.getElementById('ball').innerHTML=`<svg viewBox="0 0 100 100"><defs><cli
 const byId=Object.fromEntries(PLAYED.map(c=>[c.id,c]));
 PLAYED.forEach(c=>{c.ties=[c.to,...(c.also||[])].filter(Boolean)});PLAYED.forEach(c=>{c.kids=PLAYED.filter(d=>d.ties.includes(c.id)).map(d=>d.id)});
 const ORDER=[...PLAYED].sort((a,b)=>a.t-b.t);
-const W=1149,H=883,CW=112,CH=156.8,KEY='gng-story-web-positions';
+const W=1149,H=883,CW=112,CH=112,KEY='gng-story-web-'+PLAYED.map(c=>c.id+c.x+'_'+c.y).join('').split('').reduce((h,ch)=>(h*31+ch.charCodeAt(0))>>>0,7).toString(36);
 const $=id=>document.getElementById(id);
 const stage=$('stage'),svg=$('threads'),hit=$('hit'),ov=$('ov'),ovx=$('ovx'),about=$('about'),scrim=$('scrim'),ball=$('ball'),knot=$('knot'),tag=$('tag'),yp=$('yp'),ys=$('ys'),yg=$('yg'),zl=$('zl'),zo=$('zo'),zi=$('zi');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -237,20 +361,32 @@ function updEdge(e){
   const A=pos[e.a],B=pos[e.b],v={x1:A.x,y1:A.y,x2:B.x,y2:B.y};
   for(const el of [...e.ls,e.gr])for(const k in v)el.setAttribute(k,v[k].toFixed(1));
 }
-stage.insertAdjacentHTML('beforeend',PLAYED.map(c=>`<button type="button" class="card" data-id="${c.id}" style="--r:${c.r}deg" aria-label="${c.word}, played by ${c.who}">${art(c)}</button>`).join(''));
+stage.insertAdjacentHTML('beforeend',PLAYED.map(c=>`<button type="button" class="card" data-id="${c.id}" style="--r:${c.r}deg" aria-label="${c.word}, played by ${c.who}">${art(c,100)}</button>`).join(''));
 const cardEl={};stage.querySelectorAll('.card').forEach(el=>cardEl[el.dataset.id]=el);
 function place(id){const p=pos[id],el=cardEl[id];el.style.left=((p.x-CW/2)/W*100).toFixed(3)+'%';el.style.top=((p.y-CH/2)/H*100).toFixed(3)+'%'}
 function placeAll(){PLAYED.forEach(c=>place(c.id));EDGES.forEach(updEdge)}
 $('left').innerHTML=LEFT.map(c=>`<figure>${art(c)}${c.word}</figure>`).join('');
+
+/* light or dark */
+const mode=$('mode'),root=document.documentElement,MQ=matchMedia('(prefers-color-scheme: dark)');
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':MQ.matches;
+function paintMode(){const d=isDark();mode.innerHTML=d?SUN:MOON;mode.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');mode.title=d?'Light mode':'Dark mode'}
+try{const m=localStorage.getItem('gng-story-web-mode');if(m==='light'||m==='dark')root.dataset.theme=m}catch(e){}
+mode.addEventListener('click',()=>{const n=isDark()?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('gng-story-web-mode',n)}catch(e){}paintMode()});
+MQ.addEventListener('change',paintMode);
+new MutationObserver(paintMode).observe(root,{attributes:true,attributeFilter:['data-theme']});
+paintMode();
 
 /* fitting, zoom and pan */
 let z=1,panX=0,panY=0,base={w:1,h:1},geo={};
 function clampPan(){const mx=base.w*z*.4+40,my=base.h*z*.4+40;panX=clamp(panX,-mx,mx);panY=clamp(panY,-my,my)}
 function view(){
   stage.style.transform=`translate(${panX}px,${panY}px) scale(${z})`;
-  zl.textContent=Math.round(z*100)+'%';zo.disabled=z<=.25;zi.disabled=z>=2;
+  zl.textContent=Math.round(z*100)+'%';zo.disabled=z<=.25;zi.disabled=z>=3;
 }
-function setZoom(n){z=clamp(Math.round(n*4)/4,.25,2);clampPan();view()}
+function setZoom(n){z=clamp(Math.round(n*4)/4,.25,3);clampPan();view()}
 function fit(){
   const vw=innerWidth,vh=innerHeight,narrow=vw<700;
   const strip=ball.offsetHeight+28,pl=narrow?8:20,pr=narrow?8:20,pt=narrow?$('title').getBoundingClientRect().bottom+12:16,pb=narrow?strip+16:strip;
@@ -349,6 +485,8 @@ $('reset').addEventListener('click',()=>{
 });
 
 /* the lifted card and its story */
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+function storyHTML(id){return String(STORIES[id]||'').trim().split(/\n\s*\n/).filter(Boolean).map(p=>`<p>${esc(p.trim()).replace(/\n/g,'<br>')}</p>`).join('')}
 let cur=null,closing=0;
 const chip=id=>`<button type="button" class="chip" data-id="${id}">${byId[id].word}</button>`;
 function open(id){
@@ -360,7 +498,7 @@ function open(id){
   ov.innerHTML=`<div class="sheet"><div class="big">${art(c)}</div><div class="info paper">
   <p class="tn">${c.tag||'Turn '+c.t+' of 20'}</p><h2 class="word">${c.word}</h2><p class="who">${c.who}</p>
   <div class="links">${c.ties.length?`<div>Tied to ${c.ties.map(chip).join('')}</div>`:''}${c.kids.length?`<div>Tied here by ${c.kids.map(chip).join('')}</div>`:''}</div>
-  <div class="story">${c.story.map(p=>`<p>${p}</p>`).join('')}${c.note?`<p class="nt">${c.note}</p>`:''}</div>
+  <div class="story">${storyHTML(c.id)}${c.note?`<p class="nt">${c.note}</p>`:''}</div>
   <div class="nav"><button type="button" class="btn" data-id="${prev?prev.id:''}" ${prev?'':'disabled'}>← ${prev?prev.word:'Start'}</button><button type="button" class="btn" data-id="${next?next.id:''}" ${next?'':'disabled'}>${next?next.word:'End'} →</button></div></div></div>`;
   const wasHidden=ov.hidden;ov.hidden=false;ovx.hidden=false;ov.scrollTop=0;
   const el=cardEl[id],big=ov.querySelector('.big'),a=el.getBoundingClientRect(),b=big.getBoundingClientRect();
@@ -389,14 +527,39 @@ ov.addEventListener('click',e=>{const el=e.target.closest('[data-id]');if(el&&el
 ovx.addEventListener('click',shut);
 addEventListener('hashchange',()=>{stopReplay();const id=location.hash.slice(1);if(byId[id])open(id);else close()});
 
+/* photo gallery: put the images next to this page, named as below */
+const PHOTOS=[
+  {file:'GNG_DG_01.jpg', caption:''},
+  {file:'GNG_DG_02.jpg', caption:''},
+  {file:'GNG_DG_03.jpg', caption:''},
+  {file:'GNG_DG_04.jpg', caption:''},
+  {file:'GNG_DG_05.jpg', caption:''},
+  {file:'GNG_DG_06.jpg', caption:''}
+];
+const gal=$('gal'),grid=$('grid'),lb=$('lb'),lbimg=$('lbimg'),cap=$('cap'),galBtn=$('galBtn');let pi=-1;
+function photoEl(p,cls){const im=new Image();im.alt=p.caption||'Discussion Game photo';im.onerror=()=>{im.replaceWith(Object.assign(document.createElement('div'),{className:'miss',textContent:p.file}))};im.src=p.file;if(cls)im.className=cls;return im}
+grid.innerHTML=PHOTOS.map((p,i)=>`<button type="button" class="ph" data-i="${i}" aria-label="Open photo ${i+1}"></button>`).join('');
+grid.querySelectorAll('.ph').forEach(b=>b.appendChild(photoEl(PHOTOS[+b.dataset.i])));
+function showPhoto(i){pi=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[pi];lbimg.replaceChildren(photoEl(p));cap.textContent=(p.caption?p.caption+' · ':'')+(pi+1)+' of '+PHOTOS.length;grid.hidden=true;lb.hidden=false;$('lbNext').focus()}
+function showGrid(){pi=-1;lb.hidden=true;grid.hidden=false}
+function openGal(){showGrid();gal.hidden=false;scrim.hidden=false;gal.querySelector('.x').focus()}
+function closeGal(){gal.hidden=true;scrim.hidden=true;showGrid();galBtn.focus()}
+galBtn.addEventListener('click',openGal);
+grid.addEventListener('click',e=>{const b=e.target.closest('.ph');if(b)showPhoto(+b.dataset.i)});
+$('lbPrev').addEventListener('click',()=>showPhoto(pi-1));
+$('lbNext').addEventListener('click',()=>showPhoto(pi+1));
+$('lbAll').addEventListener('click',showGrid);
+gal.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeGal()});
+
 /* about */
 const aboutBtn=$('aboutBtn');
 function openAbout(){about.hidden=false;scrim.hidden=false;about.querySelector('.x').focus()}
 function closeAbout(){about.hidden=true;scrim.hidden=true;aboutBtn.focus()}
 aboutBtn.addEventListener('click',openAbout);
 about.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeAbout()});
-scrim.addEventListener('click',closeAbout);
+scrim.addEventListener('click',()=>{if(!gal.hidden)closeGal();else closeAbout()});
 document.addEventListener('keydown',e=>{
+  if(!gal.hidden){if(e.key==='Escape')closeGal();if(pi>=0&&e.key==='ArrowRight')showPhoto(pi+1);if(pi>=0&&e.key==='ArrowLeft')showPhoto(pi-1);return}
   if(e.key==='Escape'){if(!about.hidden)closeAbout();else shut();return}
   if(!cur||e.target===knot)return;
   if(e.key==='ArrowRight'&&ORDER[cur.t+1])go(ORDER[cur.t+1].id);
