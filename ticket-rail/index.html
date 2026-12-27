@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Project cards</title>
-<meta name="claude:search" content="A page of colored notecards, one per project, each with a punch-card progress bar. Click a card to open it, see the next step, punch steps as they are finished and keep notes.">
+<title>All the things and stuff</title>
+<meta name="claude:search" content="A page of colored notecards, one per project, each with a goal, a deadline, a corner colored by how soon it is due and a punch-card progress bar. Click a card to see its next step, reorder steps and keep notes. Finished projects fade and move into a box at the side.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -20,10 +20,26 @@ h1{font-size:2.3rem;margin-right:auto}
 .new{background:#fff;color:var(--ink)}
 #bk{background:none}#bk::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:#5fd08a}
 #bk.wait::before{background:#f9c62f}#bk.bad{background:#d6204e}#bk.bad::before{background:#fff}
-#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 28px;padding:8px max(3vw,18px) 50px;max-width:1700px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:32px;align-items:start;padding:8px max(3vw,18px) 40px}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:30px 28px}
+aside{position:sticky;top:16px;display:flex;flex-direction:column;max-height:calc(100dvh - 32px);border-radius:8px;background:var(--grain),#131b19;box-shadow:inset 0 5px 16px #000b,0 1px 0 #ffffff2e}
+aside h2{padding:16px 18px 10px;font-size:1.5rem}
+#box{overflow-y:auto;min-height:150px;padding:4px 16px 18px;display:grid;gap:12px;align-content:start;scrollbar-color:#6d7f7a transparent}
+#box p{margin:0;color:#b9c9c4}
+#box button{width:100%;padding:12px 14px;border-radius:4px;text-align:left;color:var(--ink);background:var(--grain),var(--c);filter:saturate(.18) brightness(.86);box-shadow:0 3px 6px #0008}
+#box b{display:block;font:700 1.25rem/1.1 "Barlow Condensed","Arial Narrow",sans-serif;overflow-wrap:anywhere}
+#box small{font-size:.95rem}
+#box .in{animation:in .6s ease-out}
+@keyframes in{0%{transform:translateY(-70px) rotate(-5deg);filter:none}60%{transform:none;filter:none}100%{filter:saturate(.18) brightness(.86)}}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:420px}#box{min-height:0}}
 .wrap{filter:drop-shadow(0 2px 1px #0007) drop-shadow(0 10px 9px #0006);transition:transform .14s}
 .wrap:hover{transform:translateY(-4px)}.wrap.drag{opacity:.35}.wrap.over{transform:translateX(10px)}
-.card{display:flex;flex-direction:column;justify-content:space-between;gap:26px;width:100%;min-height:188px;padding:24px 22px 22px 30px;border-radius:5px;text-align:left;color:var(--ink);background:var(--grain),var(--c);clip-path:polygon(26px 0,100% 0,100% 100%,0 100%,0 26px)}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:22px;width:100%;min-height:214px;padding:22px 20px 22px 30px;border-radius:5px;text-align:left;color:var(--ink);background:var(--grain),var(--c);clip-path:polygon(38px 0,100% 0,100% 100%,0 100%,0 38px)}
+.wrap{position:relative}.tab{position:absolute;left:0;top:0;width:34px;height:34px;background:var(--u);clip-path:polygon(0 0,100% 0,0 100%);border-radius:5px 0 0}
+.u1{--u:#ff2e4d}.u2{--u:#ff8a1f}.u3{--u:#3fc77a}.u0{--u:#8b9a96}
+.hd{display:flex;gap:12px;align-items:start;justify-content:space-between}
+.due{flex:none;font-weight:600;line-height:1.95rem}
+.goal{display:block;margin-top:8px;font-weight:500;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .card:focus-visible{outline:none;box-shadow:inset 0 0 0 5px var(--ink)}
 .card b{font:700 1.85rem/1.05 "Barlow Condensed","Arial Narrow",sans-serif;overflow-wrap:anywhere}
 .bar{display:flex;gap:5px;height:26px}
@@ -39,7 +55,9 @@ dialog::backdrop{background:#0b1210d9}
 .sheet input.name{border:0;background:none;padding:0;font:700 2.3rem/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
 .sheet .bar{margin:14px 0 28px}
 .sheet .bar i{background:color-mix(in srgb,var(--c) 45%,#fff)}.sheet .bar i.on{background:var(--hole)}
-.top{display:flex;gap:12px;align-items:start}.top button{flex:none}
+.top{display:flex;gap:12px;align-items:start}.side{flex:none;width:150px;display:grid;gap:8px;justify-items:end}.side label{font-size:.95rem;width:100%}.side .d{display:flex;height:9px;border-radius:3px;background:var(--u);margin-bottom:5px}.top>div:first-child{flex:1}
+.sheet textarea.g{border:0;background:none;padding:6px 0 0;min-height:0;resize:none;field-sizing:content}
+.grip{cursor:grab;touch-action:none;font-size:22px;line-height:1}.s.mv{position:relative;z-index:2;border-radius:6px;box-shadow:0 5px 14px #0005;background:#fffdf8}.s.mv .grip{cursor:grabbing}
 .next b{display:block;font:600 1.8rem/1.12 "Barlow Condensed","Arial Narrow",sans-serif;margin:2px 0 8px;overflow-wrap:anywhere}
 .next p{margin:0 0 4px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -48,16 +66,16 @@ summary{cursor:pointer;padding:12px 0;font-weight:600}
 .s{display:flex;gap:8px;align-items:center;margin-bottom:6px}
 .s input[type=checkbox]{flex:none;width:26px;min-height:26px;height:26px;accent-color:var(--ink)}
 .s.done input:not([type=checkbox]){text-decoration:line-through;opacity:.6}
-.s button{flex:none;width:44px;padding:0}
+.s button,.s>span{flex:none;width:44px;padding:0;text-align:center}
 label.f{display:block;margin-bottom:10px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;background:#fff;color:var(--ink);padding:8px 10px 8px 20px;min-height:58px;border-radius:8px;font-weight:600;z-index:9;box-shadow:0 4px 18px #0008;width:max-content;max-width:92vw}
 #toast button{background:#0001}
 #toast:not(:has(button)){padding-right:20px}
-@media(max-width:520px){.sheet{padding:24px 18px}}
+@media(max-width:520px){.sheet{padding:24px 18px}.side{width:132px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><h1>Projects</h1><button id="bk" hidden></button><button id="add" class="new">New card</button></header>
-<main id="cards"></main>
+<header><h1>All the things and stuff.</h1><button id="bk" hidden></button><button id="add" class="new">New card</button></header>
+<main><div id="cards"></div><aside aria-label="Finished projects"><h2>Done</h2><div id="box"></div></aside></main>
 <dialog id="open" aria-label="Project"></dialog>
 <dialog id="small" aria-label="Backup"></dialog>
 <script src="my-board.js"></script>
@@ -68,29 +86,37 @@ const CATS={art:'Pink: art, writing, community',shop:'Yellow: shop, studio, prod
 const arr=a=>Array.isArray(a)?a.filter(x=>x&&typeof x==='object'):[];
 const step=s=>({id:String(s.id||uid()),text:String(s.text||''),starter:String(s.starter||''),at:Number.isFinite(s.at)?s.at:0});
 /* notes from the older board version are kept as they are, and their text fills the notes box once */
-const norm=p=>({id:String(p.id||uid()),name:String(p.name||''),cat:CATS[p.cat]?p.cat:'other',group:String(p.group||''),zone:Z.includes(p.zone)?p.zone:'soon',due:/^\d{4}-\d\d-\d\d$/.test(p.due)?p.due:'',done:arr(p.done).map(step),steps:arr(p.steps).map(step),notes:arr(p.notes),memo:typeof p.memo==='string'?p.memo:arr(p.notes).filter(n=>n.type!=='img'&&n.type!=='area'&&n.text).map(n=>n.text).join('\n')});
+const norm=p=>({id:String(p.id||uid()),name:String(p.name||''),cat:CATS[p.cat]?p.cat:'other',group:String(p.group||''),zone:Z.includes(p.zone)?p.zone:'soon',due:/^\d{4}-\d\d-\d\d$/.test(p.due)?p.due:'',done:arr(p.done).map(step),steps:arr(p.steps).map(step),notes:arr(p.notes),goal:String(p.goal||''),fin:!arr(p.steps).length&&arr(p.done).length?(Number.isFinite(p.fin)&&p.fin||Math.max(1,...arr(p.done).map(s=>+s.at||0))):0,memo:typeof p.memo==='string'?p.memo:arr(p.notes).filter(n=>n.type!=='img'&&n.type!=='area'&&n.text).map(n=>n.text).join('\n')});
 const load=o=>{const old=o.projects.some(p=>typeof p.memo!=='string'),projects=o.projects.map(norm);if(old)projects.sort((a,b)=>Z.indexOf(a.zone)-Z.indexOf(b.zone));return{projects}};
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
-let S=null,cur=null,hist=[],big=false,all=false,hit=null,dragId=null,tt;
+let S=null,cur=null,hist=[],big=false,all=false,hit=null,landed=null,dragId=null,tt;
 try{S=load(JSON.parse(get(KEY)))}catch{}
 S??=load({projects:window.MY_BOARD||[{name:'Your first project',cat:'art',memo:'',steps:[{text:'Write down one small step'},{text:'Then the one after that'}]}]});
 const store=()=>{if(!put(KEY,JSON.stringify(S)))toast('This browser could not save that change.');touch()};
-const commit=f=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();f();store();draw()};
+const commit=f=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();f();S.projects.forEach(settle);store();draw()};
 const undo=()=>{const h=hist.pop();if(!h)return;S=load(JSON.parse(h));store();draw();if($('open').open)P(cur)?sheet():$('open').close()};
+const settle=p=>{p.fin=!p.steps.length&&p.done.length?p.fin||Date.now():0};
 const P=id=>S.projects.find(p=>p.id===id);
 const toast=(m,u)=>{$('toast')?.remove();const d=document.createElement('div');d.id='toast';d.setAttribute('role','status');d.append(m);if(u){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{d.remove();undo()};d.append(b)}([...document.querySelectorAll('dialog[open]')].pop()||document.body).append(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),5000)};
+const days=d=>{const[y,m,a]=d.split('-').map(Number),n=new Date;return Math.round((new Date(y,m-1,a)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+const urg=p=>{if(!p.due)return[0,'No deadline'];const n=days(p.due);return n<0?[1,'Past its deadline']:n<=7?[1,'Due within a week']:n<=30?[2,'Due within a month']:[3,'More than a month away']};
+const dt=d=>{const[y,m,a]=d.split('-').map(Number);return new Date(y,m-1,a).toLocaleDateString(undefined,{month:'short',day:'numeric',...(y>new Date().getFullYear()+1||y<new Date().getFullYear()?{year:'numeric'}:{})})};
 const bar=p=>{const n=p.done.length,t=n+p.steps.length;return `<span class="bar" role="img" aria-label="${n} of ${t} steps done">${Array.from({length:Math.max(t,1)},(_,i)=>`<i class="${i<n?'on':''} ${hit===p.id&&i===n-1?'hit':''}"></i>`).join('')}</span>`};
-function draw(){$('cards').innerHTML=S.projects.map(p=>`<div class="wrap ${p.cat}" draggable="true" data-id="${E(p.id)}"><button class="card"><b>${E(p.name||'Untitled')}</b>${bar(p)}</button></div>`).join('')||'<p>No projects yet. Press New card to start one.</p>'}
+function draw(){const live=S.projects.filter(p=>!p.fin),box=S.projects.filter(p=>p.fin).sort((a,b)=>b.fin-a.fin);
+$('cards').innerHTML=live.map(p=>{const[u,t]=urg(p);return `<div class="wrap ${p.cat} u${u}" draggable="true" data-id="${E(p.id)}"><span class="tab" title="${t}"></span><button class="card"><span><span class="hd"><b>${E(p.name||'Untitled')}</b>${p.due?`<span class="due">${dt(p.due)}</span>`:''}</span>${p.goal?`<span class="goal">${E(p.goal)}</span>`:''}</span>${bar(p)}</button></div>`}).join('')||'<p>Nothing to do here. Press New card to start something.</p>';
+$('box').innerHTML=box.map(p=>`<button class="${p.cat} ${landed===p.id?'in':''}" data-id="${E(p.id)}"><b>${E(p.name||'Untitled')}</b>${p.fin>1?`<small>Finished ${new Date(p.fin).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</small>`:''}</button>`).join('')||'<p>Finished projects land here.</p>'}
 function sheet(){const p=P(cur),s=p.steps[0],box=$('open'),top=box.scrollTop;box.className=p.cat;
-box.innerHTML=`<div class="sheet"><div class="top"><input class="name" id="name" aria-label="Project name" placeholder="Name this project" value="${E(p.name)}"><button data-a="close">Close</button></div>${bar(p)}
+box.innerHTML=`<div class="sheet"><div class="top"><div><input class="name" id="name" aria-label="Project name" placeholder="Name this project" value="${E(p.name)}"><textarea class="g" id="goal" rows="2" aria-label="Ultimate goal" placeholder="What is the ultimate goal?">${E(p.goal)}</textarea></div><div class="side u${urg(p)[0]}"><button data-a="close">Close</button><label>Deadline<span class="d" title="${urg(p)[1]}"></span><input type="date" id="due" value="${p.due}"></label></div></div>${bar(p)}
 <div class="next">${s?`<p>Next</p><b>${E(s.text)}</b>${s.starter?`<p>Start with: ${E(s.starter)}</p>`:''}${big?`<form id="bf"><label class="f" style="margin-top:14px">What could you do in 15 minutes?<input id="bi" autocomplete="off"></label><div class="row"><button class="go">Do that first</button><button type="button" data-a="big">Never mind</button></div></form>`:`<div class="row"><button class="go" data-a="punch">Punch it, done</button><button data-a="big">Too big</button></div>`}`:p.done.length?'<b>All done.</b><p>Add another step below, or remove the card.</p>':'<p>What is the first small step?</p>'}</div>
-${s||p.done.length?`<details id="all" ${all||!s?'open':''}><summary>All steps</summary>${[...p.done.map(x=>[x,1]),...p.steps.map(x=>[x,0])].map(([x,d])=>`<div class="s ${d?'done':''}" data-s="${E(x.id)}"><input type="checkbox" id="c-${E(x.id)}" aria-label="Done" ${d?'checked':''}><input id="t-${E(x.id)}" aria-label="Step" value="${E(x.text)}"><button data-a="del" aria-label="Remove step">×</button></div>`).join('')}${addForm}</details>`:addForm}
+${s||p.done.length?`<details id="all" ${all||!s?'open':''}><summary>All steps</summary>${[...p.done.map(x=>[x,1]),...p.steps.map(x=>[x,0])].map(([x,d])=>`<div class="s ${d?'done':'todo'}" data-s="${E(x.id)}">${d?'<span></span>':`<button class="grip" aria-label="Move step. Drag, or use the up and down arrow keys">≡</button>`}<input type="checkbox" id="c-${E(x.id)}" aria-label="Done" ${d?'checked':''}><input id="t-${E(x.id)}" aria-label="Step" value="${E(x.text)}"><button data-a="del" aria-label="Remove step">×</button></div>`).join('')}${addForm}</details>`:addForm}
 <details open><summary>Notes</summary><textarea id="memo" rows="${Math.min(10,Math.max(3,p.memo.split('\n').length+1))}" aria-label="Notes">${E(p.memo)}</textarea></details>
 <details id="more"><summary>Card settings</summary><label class="f">Color<select id="cat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${k===p.cat?'selected':''}>${v}</option>`).join('')}</select></label><div class="row"><button data-a="first">Move to the front</button><button data-a="rm">Remove card</button></div></details></div>`;box.scrollTop=top}
 const addForm='<form id="af" class="s"><input id="ai" placeholder="Add a step" aria-label="Add a step" autocomplete="off"><button style="width:auto;padding:8px 16px">Add</button></form>';
 const openCard=id=>{cur=id;big=all=false;hit=null;sheet();$('open').showModal();$('open').scrollTop=0;P(id).name?$('open').querySelector('[data-a=punch],#ai')?.focus({preventScroll:true}):$('name').focus()};
-const punch=id=>{const p=P(cur),i=p.steps.findIndex(s=>s.id===id);if(i<0)return;hit=p.id;commit(()=>p.done.push({...p.steps.splice(i,1)[0],at:Date.now()}));sheet();hit=null;toast(p.steps.length?'Punched.':'That was the last one. Project done.',1)};
+const punch=id=>{const p=P(cur),i=p.steps.findIndex(s=>s.id===id);if(i<0)return;hit=p.id;commit(()=>p.done.push({...p.steps.splice(i,1)[0],at:Date.now()}));sheet();hit=null;if(!p.fin)return toast('Punched.',1);
+ const pid=p.id;setTimeout(()=>{if(cur!==pid||!P(pid)?.fin)return;landed=pid;$('open').close();toast('Project done. It is in the box.',1)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:750)};
 $('cards').onclick=e=>{const w=e.target.closest('.wrap');if(w)openCard(w.dataset.id)};
+$('box').onclick=e=>{const w=e.target.closest('[data-id]');if(w)openCard(w.dataset.id)};
 $('open').addEventListener('click',e=>{if(e.target===$('open'))return $('open').close();const a=e.target.closest('[data-a]')?.dataset.a,p=P(cur);if(!a||!p)return;all=!!$('all')?.open;
  ({close:()=>$('open').close(),punch:()=>punch(p.steps[0].id),big:()=>{big=!big;sheet();$('bi')?.focus()},
  del:()=>{const id=e.target.closest('.s').dataset.s;commit(()=>{p.steps=p.steps.filter(s=>s.id!==id);p.done=p.done.filter(s=>s.id!==id)});sheet();toast('Step removed.',1)},
@@ -100,11 +126,21 @@ $('open').addEventListener('submit',e=>{e.preventDefault();const p=P(cur),v=(e.t
  if(e.target.id==='bf'){big=false;commit(()=>p.steps.unshift(step({text:v})));sheet()}else{const was=!!$('all');commit(()=>p.steps.push(step({text:v})));all=was?all:true;sheet();$('ai').focus()}});
 $('open').addEventListener('change',e=>{const p=P(cur),t=e.target,id=t.closest('.s')?.dataset.s;if(!p)return;
  if(t.id==='name')commit(()=>p.name=t.value.trim());
+ else if(t.id==='goal')commit(()=>p.goal=t.value.trim());
+ else if(t.id==='due'){commit(()=>p.due=t.value);const[u,m]=urg(p),d=t.closest('.side');d.className='side u'+u;d.querySelector('.d').title=m}
  else if(t.id==='cat'){commit(()=>p.cat=t.value);$('open').className=p.cat}
  else if(id&&t.type==='checkbox'){all=true;if(t.checked)punch(id);else{commit(()=>{const i=p.done.findIndex(s=>s.id===id);p.steps.unshift(p.done.splice(i,1)[0])});sheet()}}
  else if(id){commit(()=>[...p.steps,...p.done].find(s=>s.id===id).text=t.value.trim());if(id===p.steps[0]?.id)$('open').querySelector('.next b').textContent=t.value}});
 $('open').addEventListener('input',e=>{if(e.target.id==='memo'){P(cur).memo=e.target.value;store()}});
-$('open').addEventListener('close',()=>{const p=P(cur);big=false;if(p&&!p.name&&!p.memo&&!p.steps.length&&!p.done.length){S.projects=S.projects.filter(x=>x!==p);store()}cur=null;draw()});
+$('open').addEventListener('close',()=>{const p=P(cur);big=false;if(p&&!p.name&&!p.goal&&!p.memo&&!p.steps.length&&!p.done.length){S.projects=S.projects.filter(x=>x!==p);store()}cur=null;draw();landed=null});
+const reorder=(ids,focus)=>{const p=P(cur);if(ids.join()===p.steps.map(s=>s.id).join())return;all=true;commit(()=>p.steps.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id)));sheet();if(focus)$('open').querySelector(`[data-s="${CSS.escape(focus)}"] .grip`)?.focus()};
+const todo=()=>[...$('open').querySelectorAll('.s.todo')],order=()=>todo().map(x=>x.dataset.s);
+$('open').addEventListener('pointerdown',e=>{if(!e.target.matches('.grip')||e.button)return;e.preventDefault();const row=e.target.closest('.s');row.classList.add('mv');
+ const mv=m=>{const o=todo().filter(x=>x!==row),after=o.find(x=>{const b=x.getBoundingClientRect();return m.clientY<b.top+b.height/2}),box=$('open').getBoundingClientRect();if(after){if(row.nextElementSibling!==after)after.before(row)}else if(o.length&&o.at(-1).nextElementSibling!==row)o.at(-1).after(row);
+  if(m.clientY>box.bottom-40)$('open').scrollTop+=12;else if(m.clientY<box.top+40)$('open').scrollTop-=12};
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);row.classList.remove('mv');reorder(order())};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+$('open').addEventListener('keydown',e=>{const d={ArrowUp:-1,ArrowDown:1}[e.key];if(!d||!e.target.matches('.grip'))return;e.preventDefault();const id=e.target.closest('.s').dataset.s,o=order(),i=o.indexOf(id);if(i+d<0||i+d>=o.length)return;o.splice(i,1);o.splice(i+d,0,id);reorder(o,id)});
 $('add').onclick=()=>{const p=norm({memo:''});p.cat='art';commit(()=>S.projects.push(p));openCard(p.id);$('more').open=true};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.closest('input,textarea')){e.preventDefault();undo()}});
 {const c=$('cards'),off=()=>c.querySelectorAll('.over,.drag').forEach(x=>x.classList.remove('over'));
@@ -134,7 +170,7 @@ const backups=()=>{small(`<h2>Backup</h2>${can?`<p>${dir?`Saving by itself to th
  if($('bdir'))$('bdir').onclick=pick;$('bx').onclick=()=>$('small').close();
  $('bsave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='project-cards.json';a.click()};
  $('bfile').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(!Array.isArray(o)&&!Array.isArray(o?.projects))throw 0;const nx=load(Array.isArray(o)?{projects:o}:o);
-  commit(()=>{if(Array.isArray(o))S.projects.push(...nx.projects.map(p=>({...p,id:uid()})));else S=nx});$('small').close();toast(Array.isArray(o)?'Cards added.':'Cards opened.',1)}catch{toast('That file has no cards in it.')}}};
+  commit(()=>{if(!Array.isArray(o)){S=nx;return}for(const n of nx.projects){const p=S.projects.find(x=>x.name.trim().toLowerCase()===n.name.trim().toLowerCase());if(!p){S.projects.push({...n,id:uid()});continue}p.goal||=n.goal;p.due||=n.due;p.memo||=n.memo;const has=new Set([...p.steps,...p.done].map(s=>s.text));p.steps.push(...n.steps.filter(s=>!has.has(s.text)))}});$('small').close();toast(Array.isArray(o)?'Cards filled in.':'Cards opened.',1)}catch{toast('That file has no cards in it.')}}};
 $('bk').onclick=async()=>{if(!can||phase==='ok'||phase==='busy')return backups();if(phase==='none')return S.projects.length?backups():pick();if(await dir.requestPermission({mode:'readwrite'}).catch(()=>'')!=='granted')return toast('Backup is paused until you allow it.');phase='busy';label();flush()};
 addEventListener('beforeunload',e=>{if(dir&&dirty||writing){flush();e.preventDefault();e.returnValue=''}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty&&phase==='busy')flush()});
